@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHIN-CHIN Portfolio | VA + Funnel Builder</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fafafa;         
+      --accent: #2c3e50;     
+      --accent-dark: #1a252f;
+      --text-dark: #2c2c2c;
+      --text-light: #555;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* HERO SECTION */
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 80px 20px 60px;
+      max-width: 1200px;
+      margin: auto;
+      flex-wrap: wrap;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(44,62,80,0.12), rgba(250,250,250,0.95));
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    header img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    header .hero-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      animation: fadeUp 1.3s ease-in-out;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      animation: fadeUp 1.5s ease-in-out;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      text-align: center;
+      color: white;
+      position: relative;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .services, .skills, .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      cursor: default;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Project gallery inside cards */
+    .project-gallery {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .project-gallery img {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      display: block;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .project-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .contact {
+      text-align: center;
+      padding: 50px 20px;
+      background: #f2f4f7;
+      border-radius: 15px;
+      margin: 60px 20px;
+    }
+
+    .contact a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 30px;
+      margin-top: 20px;
+      transition: 0.3s;
+      font-size: 1.05rem;
+    }
+
+    .contact a:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .lightbox .close,
+    .lightbox .prev,
+    .lightbox .next {
+      position: absolute;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lightbox .close { top: 20px; right: 30px; }
+    .lightbox .prev { left: 30px; top: 50%; transform: translateY(-50%); }
+    .lightbox .next { right: 30px; top: 50%; transform: translateY(-50%); }
+
+    /* Resume Button */
+    .resume-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+    .resume-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Testimonials Carousel (fade) */
+    .testimonial-carousel {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 120px; /* reserve space for centered testimonials */
+    }
+    .testimonial {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 40px);
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      font-style: italic;
+    }
+    .testimonial.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+        padding: 6px 15px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .project-gallery {
+        flex-direction: column;
+      }
+      .project-gallery img {
+        height: auto;
+      }
+      .testimonial {
+        width: calc(100% - 30px);
+        padding: 16px;
+      }
+      .testimonial-carousel { min-height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header>
+    <img src="profile-photo.jpg" alt="Chin-Chin Portfolio Photo">
+    <div class="hero-text">
+      <h1>CHIN-CHIN Portfolio: VA + Funnel Builder | Customer Service + ESL (Experienced)</h1>
+      <p>Helping brands organize, communicate, and grow with professional digital support.</p>
+    </div>
+  </header>
+
+  <!-- ABOUT ME -->
+  <section>
+    <h2>👋 About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      Hi! I’m <b>CHIN-CHIN</b> a beginner Virtual Assistant and Funnel Builder with a strong background in Customer Service and ESL support.  
+      I help entrepreneurs stay organized, communicate effectively, and build visually stunning funnels that connect with their audience. 
+      I’m detail-oriented, creative, and ready to grow with you.
+    </p>
+  </section>
+
+  <!-- (Removed the separate resume section and moved the resume button into Contact as requested) -->
+
+  <!-- SERVICES -->
+  <section>
+    <h2>🛠️ Services I Offer</h2>
+    <div class="services">
+      <div class="card">
+        <h3>💻 Virtual Assistant</h3>
+        <ul>
+          <li>Email & calendar management</li>
+          <li>Research & admin support</li>
+          <li>Social media scheduling</li>
+          <li>File organization & SOPs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎯 Funnel Builder</h3>
+        <ul>
+          <li>Shopify-style landing pages</li>
+          <li>Glowing carousels & timers</li>
+          <li>Referral popups & quizzes</li>
+          <li>Mobile-optimized layouts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🤝 Customer Service & ESL</h3>
+        <ul>
+          <li>Clear, friendly communication</li>
+          <li>ESL-friendly support</li>
+          <li>Handling inquiries & follow-ups</li>
+          <li>Conflict resolution & empathy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📱 Graphic Designer (Entry Level)</h3>
+        <ul>
+          <li>Canva Templates</li>
+          <li>Logos</li>
+          <li>Canva graphics & captions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <h2>📚 Skills & Tools</h2>
+    <div class="skills">
+      <div class="card">Google Workspace (Docs, Sheets, Calendar)</div>
+      <div class="card">Canva for branding & social media</div>
+      <div class="card">Trello / Notion for task tracking,</div>
+      <div class="card">Basic HTML/CSS for funnel tweaks</div>
+      <div class="card">Strong English communication</div>
+      <div class="card">Customer service in fast-paced environments</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <h2>🧪 Sample Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>🔹 Funnel Preview:  Dove Product and Dress Apparel</h3>
+        <p>Carousel mockup, countdown timer, referral popup concept links (https://acolchinchin-ux.github.io/SHOPIFY-APPAREL-SAMPLE-FUNNEL/#) (https://acolchinchin-ux.github.io/DOVE-Sample-/).</p>
+        <div class="project-gallery">
+          <img src="funnel-1.jpg" alt="Funnel Sample 1">
+          <img src="funnel-2.jpg" alt="Funnel Sample 2">
+        </div>
+      </div>
+      <div class="card">
+        <h3>🔹 VA Task Demo</h3>
+        <p>Calendar layout, email reply templates (ESL-friendly tone), post scheduler.</p>
+        <div class="project-gallery">
+          <img src="va-1.jpg" alt="VA Sample 1">
+          <img src="va-2.jpg" alt="VA Sample 2">
+        </div>
+      </div>
+      <div class="card">
+        <h3>🔹 Customer Service Scenario</h3>
+        <p>Sample chat transcript, ESL SOP: “How to Respond to a Class Inquiry”.</p>
+        <div class="project-gallery">
+          <img src="cutomer-1.jpg" alt="Customer Service Sample 1">
+          <img src="customer-2.jpg" alt="Customer Service Sample 2">
+        </div>
+      </div>
+      <div class="card">
+        <h3>🔹 Canva Designs</h3>
+        <p>Canva template design.</p>
+        <div class="project-gallery">
+          <img src="canva-01.jpg" alt="Social Media Sample 1">
+          <img src="canva-02.jpg" alt="Social Media Sample 2">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <h2>💬 Testimonials</h2>
+    <div class="testimonial-carousel">
+      <div class="testimonial">“I sincerely want to thank you for your dedication in teaching and guiding her through the speaking test. Your support has truly made a difference and played an instrumental role in her journey.” — Tram Nguyen</div>
+      <div class="testimonial">“When I met you, I was very encouraged. I admire your determination and efforts. I also know that living in the Philippines is very hard, but I also hope that you will always be as happy and enthusiastic as you are inspiring us.” — Thu Tran</div>
+      <div class="testimonial">“Thank you,teacher I saw Peanut enjoyed the class with you so much..” — Quyen Quat</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <h2>📞 Contact Me</h2>
+    <p>Let’s build something together!</p>
+    <p>📧 Email: acolchinchin@gmail.com</p> 
+    <p>📱 Instagram / Facebook: @chinahooliana</p> 
+
+    <!-- Buttons side by side (resume moved here) -->
+    <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+      <a href="https://calendly.com/acolchinchin/30min" target="_blank" class="resume-btn">📅 Book a Discovery Call</a> 
+      <a href="my-resume.pdf" target="_blank" class="resume-btn">📄 My Resume</a>
+    </div>
+  </section>
+
+  <!-- Lightbox HTML -->
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+    <img id="lightbox-img" src="">
+    <span class="next">&#10095;</span>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Fade-in animation for cards (unchanged)
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+
+    // Lightbox (unchanged)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.lightbox .close');
+    const nextBtn = document.querySelector('.lightbox .next');
+    const prevBtn = document.querySelector('.lightbox .prev');
+    let currentIndex = 0;
+    let images = [];
+
+    document.querySelectorAll('.project-gallery img').forEach((img, index) => {
+      img.addEventListener('click', () => {
+        images = Array.from(img.closest('.project-gallery').querySelectorAll('img')).map(i => i.src);
+        currentIndex = Array.from(img.closest('.project-gallery').querySelectorAll('img')).indexOf(img);
+        lightbox.style.display = 'flex';
+        lightboxImg.src = images[currentIndex];
+      });
+    });
+
+    closeBtn.onclick = () => lightbox.style.display = 'none';
+
+    nextBtn.onclick = () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      lightboxImg.src = images[currentIndex];
+    };
+
+    prevBtn.onclick = () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      lightboxImg.src = images[currentIndex];
+    };
+
+    window.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+
+    // Testimonial Carousel (with fade)
+    const testimonials = document.querySelectorAll('.testimonial');
+    let tIndex = 0;
+    function showTestimonial() {
+      testimonials.forEach((t, i) => {
+        t.classList.toggle('active', i === tIndex);
+      });
+    }
+    // show first testimonial immediately
+    showTestimonial();
+    // rotate every 4s
+    setInterval(() => {
+      tIndex = (tIndex + 1) % testimonials.length;
+      showTestimonial();
+    }, 4000);
+  </script>
+
+</body>
+</html>
